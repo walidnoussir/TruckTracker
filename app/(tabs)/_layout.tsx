@@ -1,33 +1,73 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Ionicons } from "@expo/vector-icons";
+import { Tabs } from "expo-router";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { colors } from "../../theme/colors";
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function TabsLayout() {
   return (
     <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+      screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.textMuted,
+
+        tabBarStyle: {
+          height: 70,
+          paddingTop: 8,
+          paddingBottom: 8,
+          backgroundColor: colors.white,
+          borderTopWidth: 1,
+          borderTopColor: colors.border,
+        },
+
+        tabBarLabelStyle: {
+          fontSize: 11,
+          fontWeight: "600",
+        },
+
+        tabBarIcon: ({ color, size }) => {
+          let icon: keyof typeof Ionicons.glyphMap;
+
+          switch (route.name) {
+            case "service":
+              icon = "checkmark-circle-outline";
+              break;
+
+            case "stopped":
+              icon = "pause-circle-outline";
+              break;
+
+            case "maintenance":
+              icon = "construct-outline";
+              break;
+
+            default:
+              icon = "ellipse-outline";
+          }
+
+          return <Ionicons name={icon} size={size} color={color} />;
+        },
+      })}
+    >
       <Tabs.Screen
-        name="index"
+        name="service"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "En service",
         }}
       />
+
       <Tabs.Screen
-        name="explore"
+        name="stopped"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "À l'arrêt",
+        }}
+      />
+
+      <Tabs.Screen
+        name="maintenance"
+        options={{
+          title: "Maintenance",
         }}
       />
     </Tabs>
